@@ -695,20 +695,43 @@ def call(fnames, command_line_args=None):
 
     if compare_path:
         checker_override = command_line_args.get("output_checker_name")
+        # Just to access the compare_outputs method.
+        tmp_checker_plg = output_checkers.get_plugin("image")
+        # When we are ready to update all the test output directories, we will use this,
+        # and remove the loop below. This will probably require some bug fixes to get
+        # it fully working on full directories / output lists, since that hasn't been
+        # used in a long time.
+        # retval += tmp_checker_plg.compare_outputs(
+        #     compare_path.replace("<product>", final_product_name)
+        #     .replace("<procflow>", "data_fusion")
+        #     final_products,
+        #     output_checker_kwargs,
+        #     # This will need to be updated to allow a dictionary of checker
+        #     # overrides, since currently it provides a single checker override for
+        #     # all outputs.
+        #     checker_override,
+        # )
         for output_product in final_products:
-            plugin_name = output_checkers.identify_checker(
-                output_product, checker_override
-            )
-            output_checker = output_checkers.get_plugin(plugin_name)
-            kwargs = {}
-            if output_checker.name in output_checker_kwargs:
-                kwargs = output_checker_kwargs[output_checker.name]
-            retval += output_checker(
+            # NOTE this does only one to one comparisons, which causes a number of
+            # problems with actually checking the current run produced all expected
+            # outputs. Eventually we will replace this loop with just a single call
+            # to compare_outputs with the comparison pah and the full list of
+            # output products, but that is going to break a bunch of tests so not
+            # switching it yet.  There also may need to be more bug fixes on the
+            # output checking to get it working after switching it back to the full
+            # full directory / full output list (since that has not been used in
+            # a long time)
+            # https://github.com/NRLMMD-GEOIPS/geoips/issues/1558
+            retval += tmp_checker_plg.compare_outputs(
                 compare_path.replace("<product>", final_product_name).replace(
                     "<procflow>", "data_fusion"
                 ),
                 [output_product],
-                **kwargs,
+                output_checker_kwargs,
+                # This will need to be updated to allow a dictionary of checker
+                # overrides, since currently it provides a single checker override for
+                # all outputs.
+                checker_override,
             )
 
     from os.path import basename

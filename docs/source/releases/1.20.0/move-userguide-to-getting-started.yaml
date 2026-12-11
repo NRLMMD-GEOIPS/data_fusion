@@ -1,0 +1,19 @@
+documentation:
+- title: 'Move User Guide to Getting Started'
+  description: |
+    The GeoIPS docs template no longer has a userguide section, so building the
+    data_fusion docs failed with "userguide/index.rst: document isn't included in
+    any toctree". Move the procflow guide into the getting-started section.
+  files:
+    deleted:
+    - ''
+    moved:
+    - 'docs/source/userguide/index.rst -> docs/source/getting-started/index.rst'
+    - 'docs/source/userguide/procflow_guide.rst -> docs/source/getting-started/procflow_guide.rst'
+    added:
+    - 'docs/source/releases/latest/move-userguide-to-getting-started.yaml'
+    modified:
+    - ''
+  date:
+    start: 2026-11-21
+    finish: 2026-11-21

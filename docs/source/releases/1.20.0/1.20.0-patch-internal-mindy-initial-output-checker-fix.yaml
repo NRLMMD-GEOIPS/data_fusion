@@ -1,0 +1,23 @@
+testing:
+- title: 'Initial updates to fix the output checkers interface to operate correctly on all outputs from a given run'
+  description: |
+    * Updated data_fusion procflow to call the "compare_outputs"
+      method on the output_checkers interface, rather than calling the output checker
+      plugin directly (since we want to eventually compare all outputs in the comparison
+      path and current run in a single call, rather than one file at a time).
+    * NOTE we will likely need to update the checker_override to handle multiple output
+      types, for now it will only work for a single type.
+
+    https://github.com/NRLMMD-GEOIPS/geoips/issues/1558
+  files:
+    deleted:
+    - ''
+    moved:
+    - ''
+    added:
+    - ''
+    modified:
+    - 'geoips/plugins/modules/procflows/data_fusion.py'
+  date:
+    start: 2026-12-04
+    finish: 2026-12-04
